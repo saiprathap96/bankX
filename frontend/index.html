@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BankX | Login</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(
+                120deg, #0b1120, #173467
+            );
+            color: white;
+        }
+
+        .login-card {
+            width: 92%;
+            max-width: 430px;
+            padding: 35px;
+            background: #111c30;
+            border: 1px solid #334155;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px #0005;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: #0b1120;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: 2px solid #3b82f6;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                120deg, #2563eb, #3b82f6
+            );
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            filter: brightness(1.15);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .register-link {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 25px;
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            height: 1px;
+            background: #334155;
+            margin: 25px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="login-card">
+
+        <!-- BANKX LOGO -->
+
+        <h1 class="logo">
+            Bank<span>X</span>
+        </h1>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Login to your digital bank account
+        </p>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="loginForm">
+
+            <label for="email">
+                Email Address
+            </label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   autocomplete="email"
+                   placeholder="Enter your email"
+                   required>
+
+
+            <label for="password">
+                Password
+            </label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   autocomplete="current-password"
+                   placeholder="Enter your password"
+                   required>
+
+
+            <button type="submit"
+                    id="loginButton">
+
+                Login
+
+            </button>
+
+
+            <!-- LOGIN STATUS -->
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+
+        <!-- REGISTRATION LINK -->
+
+        <p class="register-link">
+
+            Don't have an account?
+
+            <a href="/register.html">
+                Register Now
+            </a>
+
+        </p>
+
+
+        <div class="divider"></div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            BankX © 2026
+
+            <br>
+
+            Digital Banking Project
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT CONNECTION -->
+
+    <script src="/script.js?v=7" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BankX | Admin Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #0b1120;
+            color: #f8fafc;
+        }
+
+        header {
+            background: #111c30;
+            padding: 20px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #334155;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .logout {
+            background: #dc2626;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: auto;
+            padding: 30px 5%;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: linear-gradient(
+                135deg, #172554, #111c30
+            );
+            border: 1px solid #334155;
+            padding: 24px;
+            border-radius: 16px;
+        }
+
+        .card p {
+            color: #94a3b8;
+            margin: 0 0 15px;
+        }
+
+        .card h2 {
+            margin: 0;
+            color: #60a5fa;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .panel {
+            background: #111c30;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #334155;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            color: #60a5fa;
+            background: #172554;
+        }
+
+        td {
+            color: #e2e8f0;
+        }
+
+        #message {
+            margin: 20px 0;
+            color: #94a3b8;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 30px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            Bank<span>X</span> Admin
+        </div>
+
+        <button class="logout" id="logoutButton">
+            Logout
+        </button>
+
+    </header>
+
+    <main id="adminContent" hidden>
+
+        <h1 id="adminName">
+            Welcome, Administrator
+        </h1>
+
+        <p class="subtitle">
+            BankX Banking Management System
+        </p>
+
+        <section class="stats">
+
+            <div class="card">
+                <p>Total Users</p>
+                <h2 id="totalUsers">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Customers</p>
+                <h2 id="totalCustomers">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Accounts</p>
+                <h2 id="totalAccounts">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Active Accounts</p>
+                <h2 id="activeAccounts">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Transactions</p>
+                <h2 id="totalTransactions">--</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Bank Balance</p>
+                <h2 id="totalBalance">--</h2>
+            </div>
+
+        </section>
+
+        <section class="actions">
+
+            <button id="refreshButton">
+                Refresh Dashboard
+            </button>
+
+            <button id="usersButton">
+                View Users
+            </button>
+
+            <button id="customersButton">
+                View Customers
+            </button>
+
+            <button id="accountsButton">
+                View Accounts
+            </button>
+
+            <button id="transactionsButton">
+                View Transactions
+            </button>
+
+        </section>
+
+        <section class="panel">
+
+            <h2 id="tableTitle">Bank Records</h2>
+
+            <p class="subtitle">
+                Showing up to 500 records
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead id="tableHead"></thead>
+
+                    <tbody id="tableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <p id="message" role="status"
+       style="text-align:center"></p>
+
+    <footer>
+        BankX &copy; 2026 |
+        Digital Banking Project
+    </footer>
+
+    <script src="/admin.js?v=5"></script>
+
+</body>
+
+</html>
